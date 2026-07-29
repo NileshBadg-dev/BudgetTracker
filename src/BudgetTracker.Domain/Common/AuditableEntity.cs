@@ -1,14 +1,18 @@
+#nullable enable
+
+using System;
+
 namespace BudgetTracker.Domain.Common;
 
 /// <summary>
-/// Represents a domain entity with audit tracking information.
+/// Represents a domain entity that tracks creation, modification, and deletion metadata.
 /// </summary>
 public abstract class AuditableEntity : BaseEntity
 {
     /// <summary>
     /// Gets or sets the UTC date and time when the entity was created.
     /// </summary>
-    public DateTime CreatedOn { get; set; }
+    public DateTime CreatedOn { get; set; } = DateTime.UtcNow;
 
     /// <summary>
     /// Gets or sets the identifier of the user or system that created the entity.
